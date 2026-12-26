@@ -1,0 +1,13 @@
+# Backups and test files — not for deployment
+index_backup.html
+_rendered_test2.html
+assets/backup/
+
+# Duplicate / heavy assets not referenced by the site
+public/
+assets/images/001.png
+
+# OS files
+.DS_Store
+Thumbs.db
+*.log
