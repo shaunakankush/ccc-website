@@ -1642,6 +1642,15 @@ body.noscroll {
 
   .nav-toggle {
     display: block;
+    position: relative;
+    z-index: 70;
+    margin-left: auto;
+  }
+
+  /* Remove primary-nav from flex flow on mobile (nav-list handles the overlay) */
+  .primary-nav {
+    flex: none;
+    position: static;
   }
 
   .header-wrap {
