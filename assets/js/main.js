@@ -256,7 +256,7 @@
   }
   navToggle.addEventListener('click', toggleMenu);
 
-  $$('.nav-list a, .nav-cta').forEach((link) => {
+  $$('.nav-list a, .nav-cta, .nav-cart.mobile').forEach((link) => {
     link.addEventListener('click', () => {
       if (primaryNav.classList.contains('open')) {
         primaryNav.classList.remove('open');

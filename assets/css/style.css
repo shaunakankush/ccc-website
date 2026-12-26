@@ -297,6 +297,11 @@ a.btn:active,
   gap: 10px;
 }
 
+.nav-cta.mobile,
+.nav-cart.mobile {
+  display: none;
+}
+
 .nav-cta {
   padding: 9px 20px;
   background: var(--amber);
@@ -1719,7 +1724,11 @@ body.noscroll {
 
   .hero-scroll,
   .scroll-dots {
-    display: none;
+    display: none !important;
+  }
+
+  .hero-content {
+    margin-bottom: 0;
   }
 
   .hero {
