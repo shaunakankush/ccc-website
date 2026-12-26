@@ -1681,6 +1681,7 @@ body.noscroll {
     transition: transform 0.34s ease;
     z-index: 60;
     left: auto;
+    backface-visibility: hidden;
   }
 
   /* Hide desktop nav-actions on mobile (items moved into nav-list) */
@@ -1689,18 +1690,12 @@ body.noscroll {
   }
 
   /* Backdrop overlay behind the mobile menu */
-  .primary-nav::before {
+  .primary-nav.open::before {
     content: "";
     position: fixed;
     inset: 0;
-    background: rgba(0, 0, 0, 0.5);
+    background: rgba(0, 0, 0, 0.6);
     z-index: 55;
-    opacity: 0;
-    transition: opacity 0.34s ease;
-    pointer-events: none;
-  }
-
-  .primary-nav.open::before {
     opacity: 1;
     pointer-events: auto;
   }
@@ -1755,13 +1750,35 @@ body.noscroll {
   .hero {
     min-height: auto;
     height: auto;
-    padding: 60px 20px 0;
+    padding: 50px 20px 30px;
+    justify-content: center;
   }
 
   .hero-actions {
     flex-direction: column;
     align-items: center;
     margin-bottom: 20px;
+  }
+
+  .hero-chip {
+    margin-bottom: 14px;
+    font-size: 0.75rem;
+    padding: 5px 12px;
+  }
+
+  .hero h1 {
+    margin-bottom: 12px;
+    font-size: clamp(2.2rem, 9vw, 4rem);
+  }
+
+  .hero-kulhad {
+    margin-bottom: 10px;
+    font-size: clamp(1.4rem, 5vw, 2rem);
+  }
+
+  .hero-lead {
+    margin-bottom: 22px;
+    font-size: 0.95rem;
   }
 
   .btn {

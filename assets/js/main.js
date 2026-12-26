@@ -268,11 +268,16 @@
   });
 
   // ---------- Smooth scroll + scrollspy ----------
+  let scrollSpyEnabled = true;
+
   $$('a[href^="#"]').forEach((link) => {
     link.addEventListener('click', (e) => {
       const hash = link.getAttribute('href');
       if (hash && hash.length > 1) {
         e.preventDefault();
+        scrollSpyEnabled = false;
+        setTimeout(() => { scrollSpyEnabled = true; }, 500);
+
         // Highlight the clicked nav link (amber) and remove from others
         $$('a[href^="#"]').forEach((a) => {
           a.removeAttribute('aria-current');
@@ -293,18 +298,25 @@
 
   const sectionObserver = new IntersectionObserver(
     (entries) => {
+      if (!scrollSpyEnabled) return;
+      // Find the section with the highest intersection ratio (most visible)
+      let bestEntry = null;
+      let bestRatio = 0;
       entries.forEach((entry) => {
-        if (entry.isIntersecting) {
-          $$('a[href^="#"]').forEach((a) => {
-            a.setAttribute(
-              'aria-current',
-              a.getAttribute('href') === '#' + entry.target.id ? 'page' : null
-            );
-          });
+        if (entry.isIntersecting && entry.intersectionRatio > bestRatio) {
+          bestRatio = entry.intersectionRatio;
+          bestEntry = entry;
         }
       });
+      if (bestEntry) {
+        $$('a[href^="#"]').forEach((a) => {
+          const isCurrent = a.getAttribute('href') === '#' + bestEntry.target.id;
+          a.setAttribute('aria-current', isCurrent ? 'page' : null);
+          a.classList.toggle('active', isCurrent);
+        });
+      }
     },
-    { threshold: 0.28 }
+    { threshold: 0.25 }
   );
   $$('section[id]').forEach((s) => sectionObserver.observe(s));
 
