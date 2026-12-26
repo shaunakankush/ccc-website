@@ -1653,73 +1653,62 @@ body.noscroll {
     display: none;
   }
 
-  .nav-list,
-  .nav-actions {
+  /* Only the nav-list slides in as the mobile menu overlay */
+  .nav-list {
     position: fixed;
     inset: 0 0 0 auto;
     top: 0;
     right: 0;
     bottom: 0;
     width: 250px;
+    max-width: 80vw;
     background: var(--espresso);
     border-left: 1px solid var(--border);
     flex-direction: column;
     align-items: flex-start;
-    padding: 72px 24px 32px;
-    gap: 2px;
+    padding: 80px 24px 32px;
+    gap: 16px;
     transform: translatex(100%);
     transition: transform 0.34s ease;
+    z-index: 60;
   }
 
+  /* Hide desktop nav-actions on mobile (items moved into nav-list) */
   .nav-actions {
-    position: static;
-    width: auto;
-    background: none;
-    border: none;
-    transform: none;
-    flex-direction: column;
-    align-items: flex-start;
-    padding: 0;
-    margin-top: 24px;
-    gap: 10px;
+    display: none;
   }
 
-  .nav-list a {
+  .nav-list a,
+  .nav-list .nav-cart.mobile {
     width: 100%;
-    padding: 10px 0;
+    padding: 14px 0;
     font-size: 1rem;
+    display: flex;
+    align-items: center;
+    gap: 12px;
   }
 
-  .nav-cta {
-    width: 100%;
-    justify-content: center;
-    padding: 12px 0;
-  }
-
-  .primary-nav.open .nav-list,
-  .primary-nav.open .nav-actions {
-    transform: translatex(0);
-  }
-
-  .nav-cta.mobile,
-  .nav-cart.mobile {
-    width: 100%;
-    justify-content: center;
-    padding: 12px 0;
-    border: 1px solid var(--border);
-    border-radius: var(--radius);
-    background: var(--deep);
-    color: var(--cream);
-    font-size: 0.95rem;
-    font-weight: 600;
-    text-align: center;
-    margin-top: 10px;
-  }
-
-  .nav-cta.mobile {
+  .nav-list .nav-cta.mobile {
     background: var(--amber);
     color: var(--ink);
-    border-color: var(--amber);
+    border: 1px solid var(--amber);
+    border-radius: var(--radius);
+    text-align: center;
+    justify-content: center;
+    margin-top: 20px;
+  }
+
+  .nav-list .nav-cart.mobile {
+    border: 1px solid var(--border);
+    background: var(--deep);
+    color: var(--cream);
+    border-radius: var(--radius);
+    justify-content: center;
+    margin-top: 12px;
+  }
+
+  .primary-nav.open .nav-list {
+    transform: translatex(0);
   }
 
   .hero-scroll,
@@ -1732,13 +1721,15 @@ body.noscroll {
   }
 
   .hero {
-    min-height: 72vh;
-    padding: 0 20px;
+    min-height: auto;
+    height: auto;
+    padding: 60px 20px 0;
   }
 
   .hero-actions {
     flex-direction: column;
     align-items: center;
+    margin-bottom: 20px;
   }
 
   .btn {
