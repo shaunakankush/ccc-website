@@ -1667,21 +1667,18 @@ body.noscroll {
   .nav-list {
     position: fixed;
     top: 0;
-    right: 0;
+    right: -250px;
     bottom: 0;
     width: 250px;
     max-width: 80vw;
-    background: var(--espresso);
+    background-color: var(--espresso);
     border-left: 1px solid var(--border);
     flex-direction: column;
     align-items: flex-start;
     padding: 80px 24px 32px;
     gap: 16px;
-    transform: translatex(100%);
-    transition: transform 0.34s ease;
+    transition: right 0.34s ease;
     z-index: 60;
-    left: auto;
-    backface-visibility: hidden;
   }
 
   /* Hide desktop nav-actions on mobile (items moved into nav-list) */
@@ -1690,7 +1687,7 @@ body.noscroll {
   }
 
   .primary-nav.open .nav-list {
-    transform: translatex(0);
+    right: 0;
   }
 
   .nav-list a,
@@ -1702,6 +1699,7 @@ body.noscroll {
     align-items: center;
     gap: 12px;
     color: var(--cream);
+    opacity: 1;
   }
 
   .nav-list .nav-cta.mobile {
