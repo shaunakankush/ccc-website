@@ -253,6 +253,7 @@
   function toggleMenu() {
     const isOpen = primaryNav.classList.toggle('open');
     navToggle.setAttribute('aria-expanded', String(isOpen));
+    document.body.classList.toggle('noscroll', isOpen);
   }
   navToggle.addEventListener('click', toggleMenu);
 
@@ -261,6 +262,7 @@
       if (primaryNav.classList.contains('open')) {
         primaryNav.classList.remove('open');
         navToggle.setAttribute('aria-expanded', 'false');
+        document.body.classList.remove('noscroll');
       }
     });
   });
