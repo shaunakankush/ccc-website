@@ -19,6 +19,7 @@
   let cart = {}; // id -> { item, qty }
 
   const cartCountEl = $('#nav-cart-count');
+  const navCartCountMobile = $('#nav-cart-count-mobile');
   const menuCartCountEl = $('#menu-cart-count');
   const menuCartTotalEl = $('#menu-cart-total');
   const cartFooter = $('#menu-cart-footer');
@@ -51,6 +52,7 @@
     );
 
     cartCountEl.textContent = totalQty;
+    if (navCartCountMobile) navCartCountMobile.textContent = totalQty;
     if (menuCartCountEl) menuCartCountEl.textContent = `${totalQty} item${totalQty !== 1 ? 's' : ''}`;
     if (menuCartTotalEl) menuCartTotalEl.textContent = `₹${totalAmt}`;
 
@@ -468,6 +470,7 @@
   const cartDialogTotal = $('#cart-dialog-total');
   const cartDialogCheckout = $('#cart-dialog-checkout');
   const navCart = $('#nav-cart');
+  const navCartMobile = $('#nav-cart-mobile');
 
   let galleryIndex = 0;
   let savedScrollY = 0;
@@ -540,6 +543,7 @@
   }
 
   if (navCart) navCart.addEventListener('click', openCartDialog);
+  if (navCartMobile) navCartMobile.addEventListener('click', openCartDialog);
   if (cartDialogClose) cartDialogClose.addEventListener('click', closeCartDialog);
   if (cartDialog) cartDialog.addEventListener('click', (e) => { if (e.target === cartDialog) closeCartDialog(); });
   if (cartDialogItems) cartDialogItems.addEventListener('click', handleCartDialogAction);
