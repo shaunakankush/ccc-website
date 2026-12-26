@@ -1689,17 +1689,6 @@ body.noscroll {
     display: none;
   }
 
-  /* Backdrop overlay behind the mobile menu */
-  .primary-nav.open::before {
-    content: "";
-    position: fixed;
-    inset: 0;
-    background: rgba(0, 0, 0, 0.6);
-    z-index: 55;
-    opacity: 1;
-    pointer-events: auto;
-  }
-
   .primary-nav.open .nav-list {
     transform: translatex(0);
   }
@@ -1750,8 +1739,24 @@ body.noscroll {
   .hero {
     min-height: auto;
     height: auto;
-    padding: 50px 20px 30px;
+    padding: 60px 20px 40px;
     justify-content: center;
+    text-align: center;
+  }
+
+  .hero-chip {
+    margin-bottom: 20px;
+    font-size: 0.8rem;
+  }
+
+  .hero h1 {
+    margin-bottom: 18px;
+    font-size: clamp(3.2rem, 11vw, 5.2rem);
+  }
+
+  .hero-kulhad {
+    margin-bottom: 26px;
+    font-size: clamp(2rem, 6vw, 2.8rem);
   }
 
   .hero-actions {
@@ -1760,25 +1765,11 @@ body.noscroll {
     margin-bottom: 20px;
   }
 
-  .hero-chip {
-    margin-bottom: 14px;
-    font-size: 0.75rem;
-    padding: 5px 12px;
-  }
-
-  .hero h1 {
-    margin-bottom: 12px;
-    font-size: clamp(2.2rem, 9vw, 4rem);
-  }
-
-  .hero-kulhad {
-    margin-bottom: 10px;
-    font-size: clamp(1.4rem, 5vw, 2rem);
-  }
-
-  .hero-lead {
-    margin-bottom: 22px;
-    font-size: 0.95rem;
+  .hero-actions .btn {
+    width: 85%;
+    max-width: 260px;
+    padding: 10px 16px;
+    font-size: 0.9rem;
   }
 
   .btn {

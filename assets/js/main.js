@@ -253,7 +253,6 @@
   function toggleMenu() {
     const isOpen = primaryNav.classList.toggle('open');
     navToggle.setAttribute('aria-expanded', String(isOpen));
-    document.body.classList.toggle('noscroll', isOpen);
   }
   navToggle.addEventListener('click', toggleMenu);
 
