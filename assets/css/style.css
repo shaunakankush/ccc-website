@@ -1681,7 +1681,6 @@ body.noscroll {
     position: fixed;
     top: 0;
     right: -250px;
-    bottom: 0;
     width: 250px;
     max-width: 80vw;
     background-color: var(--espresso);
@@ -1692,8 +1691,6 @@ body.noscroll {
     gap: 16px;
     transition: right 0.34s ease;
     z-index: 60;
-    overflow-y: auto;
-    -webkit-overflow-scrolling: touch;
   }
 
   /* Hide desktop nav-actions on mobile (items moved into nav-list) */
