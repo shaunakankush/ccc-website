@@ -253,6 +253,11 @@
   function toggleMenu() {
     const isOpen = primaryNav.classList.toggle('open');
     slideIndicator.setAttribute('aria-expanded', String(isOpen));
+    if (isOpen) {
+      // Scroll nav-list to top so items always start from the top
+      const navList = document.querySelector('.nav-list');
+      if (navList) navList.scrollTop = 0;
+    }
   }
   slideIndicator.addEventListener('click', toggleMenu);
   slideIndicator.addEventListener('keydown', (e) => {
@@ -540,7 +545,7 @@
         <div class="cart-item-controls">
           <span class="cart-item-qty" data-action="dec" data-id="${c.item.id}" role="button" tabindex="0" aria-label="Decrease ${esc(c.item.name)}">−</span>
           <span class="cart-item-qty" data-action="inc" data-id="${c.item.id}" role="button" tabindex="0" aria-label="Increase ${esc(c.item.name)}">+</span>
-          <span class="cart-item-remove" data-id="${c.item.id}" role="button" tabindex="0" aria-label="Remove ${esc(c.item.name)}">×</span>
+          <span class="cart-item-remove" data-id="${c.item.id}" data-action="remove" role="button" tabindex="0" aria-label="Remove ${esc(c.item.name)}">×</span>
         </div>
       `;
       cartDialogItems.appendChild(itemEl);
@@ -563,6 +568,8 @@
       }
     } else if (action === 'inc') {
       addToCart(id, cart[id].item);
+    } else if (action === 'remove') {
+      removeFromCart(id);
     }
     renderCartDialogItems();
     updateCartUI();

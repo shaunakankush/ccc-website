@@ -1692,6 +1692,8 @@ body.noscroll {
     gap: 16px;
     transition: right 0.34s ease;
     z-index: 60;
+    overflow-y: auto;
+    -webkit-overflow-scrolling: touch;
   }
 
   /* Hide desktop nav-actions on mobile (items moved into nav-list) */
