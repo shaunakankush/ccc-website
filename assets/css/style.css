@@ -239,23 +239,35 @@ a.btn:active,
 
 .nav-toggle {
   display: none;
-  background: transparent;
-  border: none;
+}
+
+.slide-indicator {
+  display: none;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 12px;
+  background: var(--deep);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  color: var(--cream);
+  font-size: 0.85rem;
+  font-weight: 600;
   cursor: pointer;
-  padding: 8px;
+  transition: border-color 0.2s, background 0.2s;
 }
 
-.nav-toggle-bar {
-  display: block;
-  width: 22px;
-  height: 2px;
-  background: var(--cream);
-  border-radius: 1px;
-  transition: transform 0.3s, opacity 0.3s;
+.slide-indicator:hover {
+  border-color: var(--amber);
 }
 
-.nav-toggle-bar + .nav-toggle-bar {
-  margin-top: 5px;
+.slide-arrow {
+  font-size: 1rem;
+}
+
+.slide-text {
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
 }
 
 .primary-nav {
@@ -1640,11 +1652,9 @@ body.noscroll {
     padding: 52px 0;
   }
 
-  .nav-toggle {
+  .nav-toggle,
+  .slide-indicator {
     display: block;
-    position: relative;
-    z-index: 70;
-    margin-left: auto;
   }
 
   /* Remove primary-nav from flex flow on mobile */

@@ -246,23 +246,26 @@
     bakery: 'Bakery',
   };
 
-  // ---------- Mobile navigation ----------
-  const navToggle = $('#nav-toggle');
+  // ---------- Mobile navigation (slide indicator) ----------
+  const slideIndicator = $('#slide-indicator');
   const primaryNav = $('#primary-nav');
 
   function toggleMenu() {
     const isOpen = primaryNav.classList.toggle('open');
-    navToggle.setAttribute('aria-expanded', String(isOpen));
+    slideIndicator.setAttribute('aria-expanded', String(isOpen));
   }
-  navToggle.addEventListener('click', toggleMenu);
+  slideIndicator.addEventListener('click', toggleMenu);
+  slideIndicator.addEventListener('keydown', (e) => {
+    if (e.key === 'Enter' || e.key === ' ') {
+      e.preventDefault();
+      toggleMenu();
+    }
+  });
 
-  $$('.nav-list a, .nav-cta, .nav-cart.mobile').forEach((link) => {
+  $$('.nav-list a, .nav-cart.mobile').forEach((link) => {
     link.addEventListener('click', () => {
-      if (primaryNav.classList.contains('open')) {
-        primaryNav.classList.remove('open');
-        navToggle.setAttribute('aria-expanded', 'false');
-        document.body.classList.remove('noscroll');
-      }
+      primaryNav.classList.remove('open');
+      slideIndicator.setAttribute('aria-expanded', 'false');
     });
   });
 
@@ -584,7 +587,7 @@
     const frag = document.createDocumentFragment();
     GALLERY_IMAGES.forEach((img, i) => {
       const figure = document.createElement('figure');
-      figure.className = 'gallery-item reveal';
+      figure.className = 'gallery-item';
       figure.setAttribute('role', 'button');
       figure.setAttribute('aria-label', `Open image ${i + 1} of ${GALLERY_IMAGES.length}`);
       figure.tabIndex = 0;
@@ -675,7 +678,7 @@
 
   // ---------- Scroll reveal ----------
   if (!prefersReduced) {
-    $$('section, .menu-item, .gallery-item').forEach((el) => el.classList.add('reveal'));
+    $$('section, .menu-item').forEach((el) => el.classList.add('reveal'));
     const revealObserver = new IntersectionObserver(
       (entries) => {
         entries.forEach((entry) => {
@@ -688,10 +691,10 @@
       { threshold: 0.18 }
     );
     // Observe all reveal elements
-    $$('section, .menu-item, .gallery-item').forEach((el) => revealObserver.observe(el));
+    $$('section, .menu-item').forEach((el) => revealObserver.observe(el));
     // Immediately reveal elements already in the viewport on load
     const handleLoad = () => {
-      $$('section, .menu-item, .gallery-item').forEach((el) => {
+      $$('section, .menu-item').forEach((el) => {
         const rect = el.getBoundingClientRect();
         if (rect.top < window.innerHeight - 100 && rect.bottom > 0) {
           el.classList.add('is-visible');
@@ -702,7 +705,7 @@
     handleLoad();
     window.addEventListener('load', handleLoad);
   } else {
-    $$('section, .menu-item, .gallery-item').forEach((el) => {
+    $$('section, .menu-item').forEach((el) => {
       el.style.opacity = '1';
       el.style.transform = 'none';
     });
