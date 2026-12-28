@@ -244,20 +244,23 @@ a.btn:active,
 .slide-indicator {
   display: none;
   align-items: center;
+  justify-content: center;
   gap: 6px;
-  padding: 8px 12px;
+  padding: 10px 14px;
   background: var(--deep);
   border: 1px solid var(--border);
   border-radius: var(--radius);
   color: var(--cream);
   font-size: 0.85rem;
   font-weight: 600;
-  cursor: pointer;
+  cursor: default;
   transition: border-color 0.2s, background 0.2s;
+  user-select: none;
 }
 
 .slide-indicator:hover {
-  border-color: var(--amber);
+  border-color: var(--border);
+  background: var(--deep);
 }
 
 .slide-arrow {

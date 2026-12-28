@@ -246,26 +246,38 @@
     bakery: 'Bakery',
   };
 
-  // ---------- Mobile navigation (slide indicator) ----------
+  // ---------- Mobile navigation (slide indicator - visual only, swipe to open) ----------
   const slideIndicator = $('#slide-indicator');
   const primaryNav = $('#primary-nav');
 
-  function toggleMenu() {
-    const isOpen = primaryNav.classList.toggle('open');
-    slideIndicator.setAttribute('aria-expanded', String(isOpen));
-  }
-  slideIndicator.addEventListener('click', toggleMenu);
-  slideIndicator.addEventListener('keydown', (e) => {
-    if (e.key === 'Enter' || e.key === ' ') {
-      e.preventDefault();
-      toggleMenu();
+  // Slide indicator does nothing on click - visual hint only
+  // Users swipe on the screen to open/close the menu
+
+  let touchStartX = 0;
+  let touchEndX = 0;
+
+  function handleGesture() {
+    if (touchEndX < touchStartX - 50) {
+      // Swiped left - open menu
+      primaryNav.classList.add('open');
+    } else if (touchEndX > touchStartX + 50) {
+      // Swiped right - close menu
+      primaryNav.classList.remove('open');
     }
+  }
+
+  document.addEventListener('touchstart', (e) => {
+    touchStartX = e.changedTouches[0].screenX;
+  });
+
+  document.addEventListener('touchend', (e) => {
+    touchEndX = e.changedTouches[0].screenX;
+    handleGesture();
   });
 
   $$('.nav-list a, .nav-cart.mobile').forEach((link) => {
     link.addEventListener('click', () => {
       primaryNav.classList.remove('open');
-      slideIndicator.setAttribute('aria-expanded', 'false');
     });
   });
 
