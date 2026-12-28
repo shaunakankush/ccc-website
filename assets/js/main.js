@@ -246,38 +246,36 @@
     bakery: 'Bakery',
   };
 
-  // ---------- Mobile navigation (slide indicator - visual only, swipe to open) ----------
+  // ---------- Mobile navigation (slide indicator) ----------
   const slideIndicator = $('#slide-indicator');
   const primaryNav = $('#primary-nav');
 
-  // Slide indicator does nothing on click - visual hint only
-  // Users swipe on the screen to open/close the menu
-
-  let touchStartX = 0;
-  let touchEndX = 0;
-
-  function handleGesture() {
-    if (touchEndX < touchStartX - 50) {
-      // Swiped left - open menu
-      primaryNav.classList.add('open');
-    } else if (touchEndX > touchStartX + 50) {
-      // Swiped right - close menu
-      primaryNav.classList.remove('open');
-    }
+  function toggleMenu() {
+    const isOpen = primaryNav.classList.toggle('open');
+    slideIndicator.setAttribute('aria-expanded', String(isOpen));
   }
-
-  document.addEventListener('touchstart', (e) => {
-    touchStartX = e.changedTouches[0].screenX;
+  slideIndicator.addEventListener('click', toggleMenu);
+  slideIndicator.addEventListener('keydown', (e) => {
+    if (e.key === 'Enter' || e.key === ' ') {
+      e.preventDefault();
+      toggleMenu();
+    }
   });
 
-  document.addEventListener('touchend', (e) => {
-    touchEndX = e.changedTouches[0].screenX;
-    handleGesture();
-  });
+  // Close menu when clicking backdrop or menu items
+  if (primaryNav) {
+    primaryNav.addEventListener('click', (e) => {
+      if (e.target === primaryNav) {
+        primaryNav.classList.remove('open');
+        slideIndicator.setAttribute('aria-expanded', 'false');
+      }
+    });
+  }
 
   $$('.nav-list a, .nav-cart.mobile').forEach((link) => {
     link.addEventListener('click', () => {
       primaryNav.classList.remove('open');
+      slideIndicator.setAttribute('aria-expanded', 'false');
     });
   });
 

@@ -1699,6 +1699,15 @@ body.noscroll {
     display: none;
   }
 
+  .primary-nav.open::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.6);
+    z-index: 55;
+    pointer-events: auto;
+  }
+
   .primary-nav.open .nav-list {
     right: 0;
   }
